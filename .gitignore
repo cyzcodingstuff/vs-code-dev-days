@@ -1,4 +1,7 @@
-# Compiled source #
+data.db
+.vscode/
+__pycache__/
+.venv/# Compiled source #
 ###################
 *.com
 *.class
