@@ -5,6 +5,35 @@
   font-family: Arial, sans-serif;
 }
 
+/* Skip link styles */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #1a237e;
+  color: white;
+  padding: 8px;
+  z-index: 100;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
@@ -157,7 +186,46 @@ button {
   font-size: 16px;
   border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, outline 0.2s;
+}
+
+/* Improved focus styles */
+button:focus,
+select:focus,
+input:focus {
+  outline: 3px solid #2196F3;
+  outline-offset: 2px;
+}
+
+/* High contrast focus style for keyboard users */
+*:focus-visible {
+  outline: 3px solid #2196F3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+/* Show skip link on focus */
+.sr-only-focusable:focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}
+
+/* Show skip link on focus */
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+  outline: 3px solid #2196F3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
 }
 
 button:hover {
@@ -172,19 +240,19 @@ button:hover {
 
 .success {
   background-color: #e8f5e9;
-  color: #2e7d32;
+  color: #1b5e20;  /* Darker green for better contrast */
   border: 1px solid #a5d6a7;
 }
 
 .error {
   background-color: #ffebee;
-  color: #c62828;
+  color: #b71c1c;  /* Darker red for better contrast */
   border: 1px solid #ef9a9a;
 }
 
 .info {
   background-color: #d1ecf1;
-  color: #0c5460;
+  color: #01579b;  /* Darker blue for better contrast */
   border: 1px solid #bee5eb;
 }
 

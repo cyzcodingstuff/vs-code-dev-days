@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const activitySelect = document.getElementById("activity");
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
+messageDiv.setAttribute('role', 'alert');
+messageDiv.setAttribute('aria-live', 'polite');
 
   // Function to fetch activities from API
   async function fetchActivities() {
@@ -17,6 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
       Object.entries(activities).forEach(([name, details]) => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
+        activityCard.setAttribute('role', 'article');
+        activityCard.setAttribute('aria-labelledby', `activity-${name.replace(/\s+/g, '-')}`);
 
         const spotsLeft =
           details.max_participants - details.participants.length;
@@ -26,11 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
           details.participants.length > 0
             ? `<div class="participants-section">
               <h5>Participants:</h5>
-              <ul class="participants-list">
+              <ul class="participants-list" role="list" aria-label="Current participants">
                 ${details.participants
                   .map(
                     (email) =>
-                      `<li><span class="participant-email">${email}</span><button class="delete-btn" data-activity="${name}" data-email="${email}">❌</button></li>`
+                      `<li><span class="participant-email">${email}</span><button class="delete-btn" data-activity="${name}" data-email="${email}" aria-label="Remove ${email} from ${name}">❌</button></li>`
                   )
                   .join("")}
               </ul>
@@ -38,10 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
             : `<p><em>No participants yet</em></p>`;
 
         activityCard.innerHTML = `
-          <h4>${name}</h4>
+          <h4 id="activity-${name.replace(/\s+/g, '-')}">${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
-          <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <p><strong>Availability:</strong> <span aria-live="polite">${spotsLeft} spots left</span></p>
           <div class="participants-container">
             ${participantsHTML}
           </div>

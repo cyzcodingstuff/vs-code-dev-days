@@ -7,44 +7,49 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
+    <header role="banner">
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
     </header>
 
-    <main>
-      <section id="activities-container">
+    <main role="main">
+      <section id="activities-container" aria-label="Available Activities">
         <h3>Available Activities</h3>
-        <div id="activities-list">
+        <div id="activities-list" role="list" aria-label="List of activities">
           <!-- Activities will be loaded here -->
           <p>Loading activities...</p>
         </div>
       </section>
 
-      <section id="signup-container">
+      <section id="signup-container" aria-label="Activity Sign Up Form">
         <h3>Sign Up for an Activity</h3>
-        <form id="signup-form">
+        <form id="signup-form" role="form" aria-label="Sign up for activity form">
           <div class="form-group">
             <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
+            <input type="email" id="email" name="email" required aria-required="true" 
+                   aria-describedby="email-hint" placeholder="your-email@mergington.edu" />
+            <span id="email-hint" class="sr-only">Enter your school email address</span>
           </div>
           <div class="form-group">
             <label for="activity">Select Activity:</label>
-            <select id="activity" required>
+            <select id="activity" name="activity" required aria-required="true" 
+                    aria-describedby="activity-hint">
               <option value="">-- Select an activity --</option>
               <!-- Activity options will be loaded here -->
             </select>
+            <span id="activity-hint" class="sr-only">Choose an activity to sign up for</span>
           </div>
-          <button type="submit">Sign Up</button>
+          <button type="submit" aria-label="Submit sign up form">Sign Up</button>
         </form>
         <div id="message" class="hidden"></div>
       </section>
     </main>
 
-    <footer>
+    <footer role="contentinfo">
       <p>&copy; 2023 Mergington High School</p>
     </footer>
 
     <script src="app.js"></script>
+    <script src="accessibility.js"></script>
   </body>
 </html>
