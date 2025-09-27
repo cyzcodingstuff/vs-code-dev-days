@@ -20,8 +20,9 @@ app = FastAPI(title="Mergington High School API",
 current_dir = Path(__file__).parent
 app.mount("/static", StaticFiles(directory=current_dir / "static"), name="static")
 
-# SQLite database path (persisted in the project root)
-DB_PATH = current_dir.parent / "data.db"
+# SQLite database path (persisted in the project root). Can be overridden
+# by setting the MHS_DB_PATH environment variable (used in tests).
+DB_PATH = Path(os.environ.get("MHS_DB_PATH", str(current_dir.parent / "data.db")))
 
 # Initial seed data (migrated from previous in-memory representation)
 INITIAL_ACTIVITIES = {
