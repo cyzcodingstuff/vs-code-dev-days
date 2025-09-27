@@ -50,6 +50,15 @@ section {
   max-width: 500px;
 }
 
+#map-container {
+  height: 350px;
+  width: 100%;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+}
+
 section h3 {
   margin-bottom: 20px;
   padding-bottom: 10px;

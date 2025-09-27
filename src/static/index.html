@@ -13,6 +13,12 @@
     </header>
 
     <main>
+
+      <section id="map-section">
+        <h3>Activity Map</h3>
+        <div id="map-container" style="height: 350px; width: 100%; margin-bottom: 30px; border-radius: 8px; border: 1px solid #ddd;"></div>
+      </section>
+
       <section id="activities-container">
         <h3>Available Activities</h3>
         <div id="activities-list">
@@ -45,6 +51,10 @@
       <p>&copy; 2023 Mergington High School</p>
     </footer>
 
-    <script src="app.js"></script>
+  <!-- Leaflet.js for map rendering -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
   </body>
 </html>
