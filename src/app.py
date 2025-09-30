@@ -6,26 +6,33 @@ for extracurricular activities at Mergington High School.
 """
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 import os
 from pathlib import Path
 
 app = FastAPI(title="Mergington High School API",
-              description="API for viewing and signing up for extracurricular activities")
+              description="API for viewing and signing up for extracurricular activities and managing students")
 
 # Mount the static files directory
 current_dir = Path(__file__).parent
 app.mount("/static", StaticFiles(directory=os.path.join(Path(__file__).parent,
           "static")), name="static")
 
-# In-memory activity database
+class Student(BaseModel):
+    name: str
+    grade: str
+    email: str
+
+# In-memory student and activity databases
+students = {}
 activities = {
     "Chess Club": {
         "description": "Learn strategies and compete in chess tournaments",
         "schedule": "Fridays, 3:30 PM - 5:00 PM",
         "max_participants": 12,
-        "participants": ["michael@mergington.edu", "daniel@mergington.edu"]
+    "participants": ["michael@mergington.edu", "daniel@mergington.edu"]
     },
     "Programming Class": {
         "description": "Learn programming fundamentals and build software projects",
@@ -88,12 +95,32 @@ def get_activities():
     return activities
 
 
+
+@app.post("/students")
+def create_student(student: Student):
+    """Add a new student"""
+    if student.email in students:
+        raise HTTPException(status_code=400, detail="Student already exists")
+    students[student.email] = student
+    return {"message": f"Student {student.name} added"}
+
+
+@app.get("/students")
+def list_students():
+    """List all students"""
+    return list(students.values())
+
+
 @app.post("/activities/{activity_name}/signup")
 def signup_for_activity(activity_name: str, email: str):
     """Sign up a student for an activity"""
     # Validate activity exists
     if activity_name not in activities:
         raise HTTPException(status_code=404, detail="Activity not found")
+
+    # Validate student exists
+    if email not in students:
+        raise HTTPException(status_code=404, detail="Student not found. Please register first.")
 
     # Get the specific activity
     activity = activities[activity_name]
